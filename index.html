@@ -7,11 +7,12 @@
     <style>
         :root {
             --bg: #07060b;
-            --card: rgba(19, 16, 30, 0.90);
+            --card: rgba(19, 16, 30, 0.92);
             --accent: #a855f7;
             --gold: #fbbf24;
             --cyan: #38bdf8;
             --green: #34d399;
+            --red: #f87171;
             --text: #f9fafb;
             --muted: #9ca3af;
         }
@@ -47,14 +48,13 @@
             background: linear-gradient(90deg, #fbbf24, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
             padding: 38px 48px;
             white-space: nowrap;
         }
         .container { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
         header {
             text-align: center;
-            padding: 42px 20px;
+            padding: 40px 20px;
             background: linear-gradient(145deg, rgba(36, 22, 58, 0.96), rgba(13, 10, 22, 0.96));
             border: 1px solid #4c2f7a;
             border-radius: 18px;
@@ -72,16 +72,15 @@
             font-weight: 800;
             letter-spacing: 1.5px;
             margin-bottom: 14px;
-            box-shadow: 0 0 15px rgba(251, 191, 36, 0.25);
         }
-        h1 { font-size: 30px; font-weight: 900; margin-bottom: 10px; letter-spacing: -0.5px; }
+        h1 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
         h1 span { color: var(--gold); }
         header p { color: #d1d5db; font-size: 15px; }
         .card {
             background: var(--card);
             border: 1px solid #312547;
             border-radius: 16px;
-            padding: 24px;
+            padding: 22px;
             margin-bottom: 20px;
             backdrop-filter: blur(6px);
         }
@@ -93,11 +92,66 @@
             letter-spacing: 1px;
             margin-bottom: 6px;
         }
-        h2 { font-size: 21px; margin-bottom: 14px; color: #fff; }
-        h3 { font-size: 17px; margin: 18px 0 10px; color: var(--cyan); border-bottom: 1px solid #2b223d; padding-bottom: 6px; }
+        h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+        h3 { font-size: 16px; margin: 18px 0 10px; color: var(--cyan); border-bottom: 1px solid #2b223d; padding-bottom: 6px; }
         ul, ol { padding-left: 20px; margin-bottom: 12px; }
         li { margin-bottom: 10px; color: #e5e7eb; font-size: 15px; }
         strong { color: #fff; }
+        /* Визуальные макеты интерфейса вместо скриншотов */
+        .ui-mock {
+            background: #0d0b14;
+            border: 1px solid #3c2e57;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 12px 0 16px;
+        }
+        .ui-mock-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .ui-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #171324;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #29213b;
+        }
+        .ui-row:last-child { margin-bottom: 0; }
+        .ui-row span { font-size: 14px; font-weight: 600; color: #f3f4f6; }
+        .ui-row small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+        .toggle-on {
+            width: 42px;
+            height: 22px;
+            background: var(--green);
+            border-radius: 20px;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .toggle-on::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+        }
+        .btn-mock {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--red);
+            border: 1px solid var(--red);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
         .pkg {
             display: inline-block;
             background: #0d0a14;
@@ -107,38 +161,26 @@
             padding: 2px 8px;
             border-radius: 6px;
             font-size: 13px;
-            margin: 2px 0;
         }
         .brand-box {
             background: rgba(12, 10, 18, 0.85);
             border: 1px solid #2e2442;
             border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
         }
-        .brand-title {
-            font-weight: 800;
-            font-size: 16px;
-            color: var(--gold);
-            margin-bottom: 8px;
-        }
+        .brand-title { font-weight: 800; font-size: 16px; color: var(--gold); margin-bottom: 6px; }
         .warn {
             background: rgba(251, 191, 36, 0.12);
             border: 1px solid rgba(251, 191, 36, 0.4);
-            padding: 16px;
+            padding: 15px;
             border-radius: 12px;
             font-size: 14px;
             color: #fef08a;
             margin-top: 14px;
         }
-        footer {
-            text-align: center;
-            padding: 28px 16px;
-            color: var(--muted);
-            font-size: 14px;
-        }
+        footer { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 14px; }
         footer b { color: var(--gold); font-size: 16px; }
-        @media (max-width: 550px) { h1 { font-size: 24px; } .card { padding: 18px; } }
     </style>
 </head>
 <body>
@@ -148,87 +190,124 @@
 <div class="container">
     <header>
         <div class="badge">FUNPAY • DoverenZms</div>
-        <h1>VIP FPS UNLOCKER: <span>ПОЛНОЕ СНЯТИЕ ЛИМИТОВ</span></h1>
-        <p>Детальное удаление системных ограничителей герцовки и троттлинга от <b>DoverenZms</b> (2 способа под каждый смартфон)</p>
+        <h1>VIP FPS UNLOCKER: <span>СНЯТИЕ ЛИМИТОВ</span></h1>
+        <p>Безопасное удаление системных ограничителей герцовки от <b>DoverenZms</b> (2 подробных способа)</p>
     </header>
 
     <div class="card">
         <div class="step-num">Метод №1 • Без компьютера (Только телефон)</div>
         <h2>Удаление через Shizuku + Canta (Без Root)</h2>
-        <h3>Шаг 1. Установка программ</h3>
+        
+        <h3>Шаг 1. Установка приложений</h3>
         <ol>
             <li>Скачай из Google Play приложение <strong>Shizuku</strong>.</li>
-            <li>Скачай приложение <strong>Canta</strong> (в Google Play, F-Droid или по запросу <i>«Canta GitHub apk»</i>).</li>
+            <li>Скачай приложение <strong>Canta</strong> (в Google Play, F-Droid или в браузере по запросу <i>«Canta apk»</i>).</li>
         </ol>
-        <h3>Шаг 2. Запуск Shizuku по Wi-Fi</h3>
+
+        <h3>Шаг 2. Включаем отладку в настройках телефона</h3>
         <ol>
-            <li>Зайди в <strong>Настройки телефона → О телефоне</strong> и нажми 7 раз на «Номер сборки / Версию ОС».</li>
+            <li>Зайди в <strong>Настройки → О телефоне</strong> и нажми 7 раз на «Номер сборки / Версию ОС», чтобы открыть меню <strong>«Для разработчиков»</strong>.</li>
             <li>Подключись к любому <strong>Wi-Fi</strong>.</li>
-            <li>Открой <strong>Shizuku</strong> → нажми <strong>«Подключение» (Pairing)</strong> → «Настройки разработчика».</li>
-            <li>Включи <strong>«Отладка по USB»</strong> и <strong>«Отладка по Wi-Fi»</strong> (на Xiaomi также «Отладка по USB (Настройки безопасности)»).</li>
-            <li>Нажми на текст <strong>«Отладка по Wi-Fi»</strong> → <strong>«Подключить устройство с помощью кода»</strong> и введи 6-значный код в шторку.</li>
-            <li>Вернись в Shizuku и нажми <strong>«Запуск» (Start)</strong>.</li>
+            <li>Зайди в <strong>Расширенные настройки → Для разработчиков</strong> и включи все нужные тумблеры как на схеме ниже:</li>
         </ol>
-        <h3>Шаг 3. Удаление ограничителя в Canta</h3>
+
+        <div class="ui-mock">
+            <div class="ui-mock-title">📱 Схема: Настройки → Для разработчиков</div>
+            <div class="ui-row">
+                <div><span>Отладка по USB</span><small>USB Debugging — включить</small></div>
+                <div class="toggle-on"></div>
+            </div>
+            <div class="ui-row">
+                <div><span>Отладка по USB (Настройки безопасности)</span><small>USB Debugging (Security settings) — обязательно для Xiaomi/Poco</small></div>
+                <div class="toggle-on"></div>
+            </div>
+            <div class="ui-row">
+                <div><span>Отладка по Wi-Fi</span><small>Wireless debugging — включить и нажать на текст</small></div>
+                <div class="toggle-on"></div>
+            </div>
+        </div>
+        <h3>Шаг 3. Запуск Shizuku и выдача доступа для Canta</h3>
         <ol>
-            <li>Открой <strong>Canta</strong> и выдай разрешение Shizuku.</li>
-            <li>Нажми <strong>Поиск (Лупа)</strong> сверху и впиши пакет для своего телефона (список ниже).</li>
-            <li>Поставь галочку и нажми красную кнопку <strong>Корзины (Удалить)</strong> справа внизу. Перезагрузи телефон!</li>
+            <li>Открой <strong>Shizuku</strong> → нажми <strong>«Подключение» (Pairing)</strong> → открой «Отладка по Wi-Fi» → нажми <strong>«Подключить устройство с помощью кода»</strong>.</li>
+            <li>В шторке уведомлений введи 6-значный код подключения.</li>
+            <li>Вернись в Shizuku и нажми <strong>«Запуск» (Start)</strong>.</li>
+            <li><strong>Важно!</strong> Прямо в главном меню Shizuku нажми на пункт <strong>«Авторизованные приложения» (Authorized applications)</strong> и включи тумблер напротив <strong>Canta</strong>:</li>
         </ol>
+
+        <div class="ui-mock">
+            <div class="ui-mock-title">⚡ Схема: Shizuku → Авторизованные приложения</div>
+            <div class="ui-row">
+                <div><span>Canta</span><small>Разрешить доступ к Shizuku</small></div>
+                <div class="toggle-on"></div>
+            </div>
+        </div>
+
+        <h3>Шаг 4. Удаление ограничителя в Canta</h3>
+        <ol>
+            <li>Открой приложение <strong>Canta</strong>. Если выскочит системное окно с запросом <strong>«Разрешить доступ к списку установленных приложений?»</strong> — обязательно нажми <strong>«Разрешить»</strong> (иначе список будет пустым).</li>
+            <li>Нажми на значок <strong>Лупы (Поиск)</strong> сверху и впиши название пакета для своего телефона (смотри раздел ниже).</li>
+            <li>Поставь галочку рядом с найденным пакетом и нажми красную кнопку <strong>Корзины</strong> внизу справа:</li>
+        </ol>
+
+        <div class="ui-mock">
+            <div class="ui-mock-title">🗑️ Схема: Удаление в приложении Canta</div>
+            <div class="ui-row">
+                <div><span>☑ com.xiaomi.joyose (или пакет твоего бренда)</span><small>Системный ограничитель FPS</small></div>
+                <div class="btn-mock">🗑️ Удалить</div>
+            </div>
+        </div>
+        <p style="font-size:14px; color:#d1d5db;">После удаления перезагрузи телефон. <i>(Если захочешь вернуть пакет обратно — зайди в Canta во вкладку корзины справа внизу и нажми восстановить).</i></p>
     </div>
+
     <div class="card">
         <div class="step-num">Метод №2 • Через компьютер или ноутбук</div>
         <h2>Удаление через ADB AppControl (За 2 минуты)</h2>
         <ol>
-            <li>Скачай на ПК бесплатную программу <strong>ADB AppControl</strong> (<i>adbappcontrol.com</i>) и запусти её.</li>
-            <li>На телефоне включи <strong>«Отладку по USB»</strong> в меню разработчика и подключи кабель к ПК.</li>
-            <li>Подтверди запрос <i>«Разрешить отладку по USB?»</i> на экране телефона.</li>
-            <li>В программе перейди во вкладку <strong>«Системные»</strong>, найди пакет для своего телефона (ниже), выбери <strong>«Удалить»</strong> и нажми <strong>«Применить»</strong>.</li>
+            <li>Скачай на ПК бесплатную программу <strong>ADB AppControl</strong> с сайта <i>adbappcontrol.com</i> и запусти её.</li>
+            <li>Включи на телефоне <strong>«Отладку по USB»</strong> и <strong>«Отладку по USB (Настройки безопасности)»</strong>, затем подключи телефон кабелем к ПК.</li>
+            <li>На экране телефона подтверди запрос <i>«Разрешить отладку по USB?»</i> (нажми <strong>ОК</strong>).</li>
+            <li>В программе перейди во вкладку <strong>«Системные»</strong>, в поиске впиши пакет своего бренда (ниже), выдели галочкой, выбери <strong>«Удалить»</strong> и нажми <strong>«Применить»</strong>.</li>
         </ol>
     </div>
 
     <div class="card">
-        <div class="step-num">База данных DoverenZms • Выбери свой бренд</div>
-        <h2>Что именно удалять на твоем телефоне</h2>
+        <div class="step-num">Безопасная база DoverenZms • Выбери свой бренд</div>
+        <h2>Что именно удалять (Службы батареи НЕ трогаем!)</h2>
 
         <div class="brand-box">
             <div class="brand-title">📱 Xiaomi / Redmi / Poco (MIUI и HyperOS)</div>
             <ul>
-                <li><strong>Главный ограничитель FPS:</strong> <span class="pkg">com.xiaomi.joyose</span> — принудительно сбрасывает 120/90 Гц до 60 Гц при нагреве.</li>
-                <li><strong>Контроль батареи:</strong> <span class="pkg">com.miui.powerkeeper</span> — душит процессор в играх. <i>(Если на HyperOS после его удаления герцовка упала на 60 Гц — восстанови PowerKeeper в Canta и оставь удаленным только Joyose!).</i></li>
+                <li><strong>Удаляем только это:</strong> <span class="pkg">com.xiaomi.joyose</span> — главный ограничитель, который принудительно сбрасывает 120/90 Гц до 60 Гц при нагреве. <i>(Службу батареи PowerKeeper не удаляем, чтобы не сломать герцовку!)</i></li>
             </ul>
         </div>
 
         <div class="brand-box">
             <div class="brand-title">📱 Samsung (One UI)</div>
             <ul>
-                <li><strong>Главный ограничитель (GOS):</strong> <span class="pkg">com.samsung.android.game.gos</span> — служба Game Optimizing Service, искусственно занижающая FPS.</li>
-                <li><strong>Дополнительно:</strong> <span class="pkg">com.samsung.android.game.gametools</span> и <span class="pkg">com.samsung.android.game.gamehome</span>.</li>
+                <li><strong>Удаляем только это:</strong> <span class="pkg">com.samsung.android.game.gos</span> — служба Game Optimizing Service, которая искусственно режет FPS в играх.</li>
             </ul>
         </div>
 
         <div class="brand-box">
             <div class="brand-title">📱 Realme / Oppo / OnePlus</div>
             <ul>
-                <li><strong>Игровой ограничитель:</strong> <span class="pkg">com.oplus.games</span> (или <span class="pkg">com.coloros.gamespace</span>) — лочит FPS при нагреве до 40°C.</li>
-                <li><strong>Оптимизатор батареи:</strong> <span class="pkg">com.oplus.battery</span>.</li>
+                <li><strong>Удаляем только это:</strong> <span class="pkg">com.oplus.games</span> (на старых версиях <span class="pkg">com.coloros.gamespace</span>) — встроенный игровой центр, который лочит FPS при нагреве. <i>(Системную батарею не трогаем!)</i></li>
             </ul>
         </div>
 
         <div class="brand-box">
             <div class="brand-title">📱 Tecno / Infinix / Itel (HiOS / XOS)</div>
             <ul>
-                <li><strong>Игровой ограничитель:</strong> <span class="pkg">com.transsion.gamemode</span> и <span class="pkg">com.transsion.gameassistant</span>.</li>
-                <li><strong>Оптимизатор памяти:</strong> <span class="pkg">com.transsion.smartpanel</span> и <span class="pkg">com.transsion.phoenix</span>.</li>
+                <li><strong>Удаляем только это:</strong> <span class="pkg">com.transsion.gamemode</span> и <span class="pkg">com.transsion.gameassistant</span> — встроенная панель Game Mode, которая ограничивает кадры и яркость.</li>
             </ul>
         </div>
 
-        <div class="warn">🛡️ <b>Совет от DoverenZms:</b> После удаления ограничителя процессор работает на 100% без сброса герцовки. Чтобы телефон не перегревался, сними плотный чехол перед игрой и не играй на зарядке!</div>
+        <div class="warn">🛡️ <b>Совет от DoverenZms:</b> После удаления ограничителя процессор больше не будет искусственно сбрасывать герцовку. Чтобы телефон не перегревался в долгих катках, сними плотный чехол перед игрой и не играй на зарядке!</div>
     </div>
 
     <footer>
         Эксклюзивный VIP-гайд от магазина <b>DoverenZms</b> (FunPay).<br>
-        Возникли вопросы — пиши в чат заказа, помогу настроить лично! Не забудь подтвердить заказ и оставить 5 ⭐
+        Возникли вопросы на любом этапе — пиши в чат заказа, помогу настроить лично! Не забудь подтвердить заказ и оставить 5 ⭐
     </footer>
 </div>
 
